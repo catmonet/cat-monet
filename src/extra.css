@@ -1,0 +1,42 @@
+[hidden]{display:none!important}
+#loading{height:100vh;display:grid;place-items:center;background:#143548;color:#ffe1a2;font:26px Georgia}
+.stop *{animation-play-state:paused!important}
+button,select{touch-action:manipulation}
+#language{font-size:13px;font-weight:bold}
+#zoom{z-index:2}
+.card{min-width:0;min-height:0}
+#score{max-width:96vw;flex-wrap:wrap;justify-content:center}
+@media(max-width:720px){
+main,.duel main{gap:6px;padding:8px 0;justify-content:center}
+h1,.duel h1{font-size:clamp(20px,7vw,32px);line-height:42px}
+h1:after,h1:before{display:none}
+nav,.left,.duel nav,.duel .left{position:absolute;top:8px;gap:4px}
+.round,.duel .round{width:34px;height:34px}
+main,.duel main{position:relative;justify-content:flex-start}
+section,.duel section{width:min(97vw,max(270px,calc((100svh - 306px)*var(--ratio))));min-width:0}
+.bar{padding:9px 0}
+#hint{font-size:12px}
+footer,.duel footer{flex-wrap:wrap;max-width:98vw;justify-content:center;padding:5px 8px;gap:3px}
+#switch button{padding:7px 10px;font-size:13px}
+.duel footer select{font-size:12px}
+.duel .cta{font-size:12px;padding:11px 8px}
+}
+@media(max-width:350px){.round,.duel .round{width:30px;height:30px}h1,.duel h1{font-size:18px}}
+@media(min-aspect-ratio: 6/5) and (max-height:680px){
+main,.duel main{display:grid;grid-template-columns:min(51vw,96svh) minmax(0,min(45vw,430px));grid-template-rows:repeat(7,auto);align-content:center;justify-items:center;justify-content:center;gap:4px;padding:5px}
+section,.duel section{grid-area:1/1/8/2;width:100%;min-width:0;gap:3px}
+nav,.left,.duel nav,.duel .left{position:static;grid-area:1/2;gap:4px}
+nav{justify-self:end}.left{justify-self:start}
+.round,.duel .round{width:32px;height:32px}
+h1,.duel h1{display:none}
+#switch,.bar,#score,footer,#hint,.duel #zoom{grid-column:2;max-width:100%}
+.duel #zoom{position:static;height:50px;justify-content:center;flex-direction:row}
+#zoom img{width:50px}
+.bar{padding:8px 0}
+.bar div{font-size:10px;display:grid;gap:1px}
+#score div,.duel footer select,footer select,#switch button,#hint{font-size:12px}
+#score div,#switch button{padding:6px}
+footer,.duel footer{padding:4px 8px;flex-wrap:wrap;gap:3px;justify-content:center}
+.cta,.duel .cta{font-size:12px;min-width:0;padding:9px}
+}
+#notice{background:#522634;color:white;padding:3px 8px;border-radius:12px}
