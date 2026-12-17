@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index --all --prefix="$tmp/"
+(cd "$tmp" && sh check.sh)
+touch "$tmp/build/web/.nojekyll"
+git diff --quiet -- docs || exit 1
+test -z "$(git ls-files --others -- docs)" || exit 1
+mkdir -p docs
+rsync -a --delete "$tmp/build/web/" docs/
+git add -A -- docs
