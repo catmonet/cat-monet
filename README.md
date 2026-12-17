@@ -22,3 +22,14 @@ python3 tests/package_check.py
 - docs/STATE.md — структура данных и восстановление.
 
 Не добавляйте пароли, токены и ссылки на закрытые тестовые версии в проект.
+
+## Начало работы в Codex
+
+Откройте каталог cat-monet целиком. Команда `sh check.sh` выполняет сборку и все автоматические проверки. Затем откройте build/CatMonet.html в браузере. В archive хранятся предыдущие самостоятельные варианты CatMonet, Deluxe и Duo.
+
+История уже есть в ветке main. Для резервной копии на GitHub создайте пустой приватный репозиторий cat-monet без README и лицензии. Если git remote -v пуст, выполните команды, заменив YOUR_LOGIN своим логином.
+
+```sh
+git remote add origin https://github.com/YOUR_LOGIN/cat-monet.git
+git push -u origin main
+```
